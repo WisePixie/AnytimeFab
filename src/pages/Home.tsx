@@ -67,7 +67,7 @@ export const Home = () => {
                 We are Anytime Fab, LLC - Your one-stop fab shop in Metro Detroit.
               </p>
               <p className="text-secondary mb-6">
-                From concept to reality - We turn your idea into high-quality, functional parts, FAST. Weather you're an inventor, engineer,
+                From concept to reality - We turn your idea into high-quality, functional parts, FAST. Wheather you're an inventor, engineer,
                 small business, or hobbyist, we've got you covered.
               </p>
               <p className="text-secondary mb-6">
