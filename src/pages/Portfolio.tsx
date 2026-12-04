@@ -93,9 +93,9 @@ export const Portfolio = () => {
       tags: ["Welding & Fabrication", "Designs"],
     },
     {
-      title: "Custom Holley ECU",
+      title: "Custom Holley ECU/Module Bracket",
       category: "Printing",
-      description: "Custom-tuned Holley ECU installation and calibration.",
+      description: "Custom mounting bracket for a Holley ECU and module.",
       image: CustomHolleyECU,
       alt: "Cut metal bracket plate holding an engine control unit and module, clamped to a roll bar tube",
       tags: ["Printing", "3D Printing", "Designs"],

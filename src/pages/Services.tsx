@@ -42,8 +42,9 @@ export const Services = () => {
         <div className="container mx-auto">
           <h1 className="text-4xl font-bold text-primary mb-6">Our Services</h1>
           <p className="text-lg text-secondary max-w-2xl">
-            We offer a comprehensive range of services, including 3D printing,
-            CNC milling, laser cutting, and design consultation, to bring your
+            We offer a comprehensive range of services, including CNC laser
+            cutting, welding and fabrication, powder coating, 3D printing and
+            design consultation, to bring your
             ideas to life with precision and quality.
           </p>
         </div>
