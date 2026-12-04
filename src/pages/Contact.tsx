@@ -85,7 +85,7 @@ export const Contact = () => {
                   <h3 className="font-semibold text-primary mb-1">
                     Business Hours
                   </h3>
-                  <p className="text-secondary">Monday - Friday: 7am - 4pm</p>
+                  <p className="text-secondary">Monday - Friday: 6am - 5pm</p>
                   <p className="text-secondary">Weekend: Closed or Appointments Only</p>
                 </div>
               </div>
