@@ -13,7 +13,7 @@ export const Services = () => {
     {
       title: "Welding",
       description:
-        "We specialize in many types of welding, including TIG, MIG and stick welding, laser welding and brazing."
+        "We specialize in many types of welding, including TIG, MIG and stick welding, and laser welding."
     },
     {
       title: "Fabrication",

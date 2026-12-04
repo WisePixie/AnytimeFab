@@ -78,7 +78,7 @@ export const Portfolio = () => {
       title: "Hydraulic Brake Caliper Bracket Addition",
       category: "Welding & Fabrication",
       description:
-        "Hydraulic brake caliper bracket addition for improved braking.",
+        "Hydraulic brake caliper brackets added to a pair of steering knuckles.",
       image: HydraulicBrake,
       alt: "Pair of steering knuckles with new brake caliper brackets welded on",
       tags: ["Designs", "Welding & Fabrication"],

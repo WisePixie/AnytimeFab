@@ -44,7 +44,7 @@ export const Navbar = () => {
           )}
         </button>
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-8">
+        <nav className="hidden md:flex items-center space-x-8">
           {["Home", "Services", "Portfolio", "Shop", "Contact"].map((item) => (
             <Link
               key={item}
@@ -54,6 +54,9 @@ export const Navbar = () => {
               {item}
             </Link>
           ))}
+          <Link to="/quote" className="btn-primary">
+            Get a Quote
+          </Link>
         </nav>
         {/* Mobile Navigation */}
         {isOpen && (
@@ -71,6 +74,13 @@ export const Navbar = () => {
                   </Link>
                 ),
               )}
+              <Link
+                to="/quote"
+                className="btn-primary text-center"
+                onClick={() => setIsOpen(false)}
+              >
+                Get a Quote
+              </Link>
             </div>
           </div>
         )}
