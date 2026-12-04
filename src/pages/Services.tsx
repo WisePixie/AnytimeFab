@@ -1,25 +1,29 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 export const Services = () => {
+  useEffect(() => {
+    document.title = "Services | Anytime Fab, Ferndale, MI";
+  }, []);
   const services = [
     {
       title: "Rapid Prototyping",
       description:
-        "Anything you can think of with quick turn around time. "
+        "If you can think it up, we can prototype it, with a quick turnaround."
     },
     {
       title: "Welding",
       description:
-        "We specialize in many types of welding including tig wedling, mig welding, stick welding, laser and brazing. "
+        "We specialize in many types of welding, including TIG, MIG and stick welding, laser welding and brazing."
     },
     {
       title: "Fabrication",
       description:
-        "CNC fiber and laser cutting, CNC bending, CNC Laser tube cutting, and welding all materials."
+        "CNC fiber laser cutting, CNC bending, CNC laser tube cutting, and welding of all materials."
     },
     {
       title: "3D Printing",
       description:
-        "Multiple top of the line printers including large format 3D printers. "
+        "Multiple top-of-the-line printers, including large-format 3D printers."
     },
     {
       title: "3D Scanning",
@@ -38,9 +42,9 @@ export const Services = () => {
         <div className="container mx-auto">
           <h1 className="text-4xl font-bold text-primary mb-6">Our Services</h1>
           <p className="text-lg text-secondary max-w-2xl">
-            We offer a comprehensive range incliding: 3D Printing, CNC Milling,
-            Laser Cutting, and Design Consultation to bring your ideas to life
-            with precision and quality.
+            We offer a comprehensive range of services, including 3D printing,
+            CNC milling, laser cutting, and design consultation, to bring your
+            ideas to life with precision and quality.
           </p>
         </div>
       </section>
@@ -70,19 +74,19 @@ export const Services = () => {
                 number: "01",
                 title: "Discovery",
                 description:
-                  "We learn about your project and develop a strategic approach to get things done in a timely manner.",
+                  "We learn about your project and plan the fastest way to get it done.",
               },
               {
                 number: "02",
                 title: "Planning",
                 description:
-                  "We create a detailed roadmap for your project, including timelines and deliverables.",
+                  "We lay out the plan, the timeline and what you'll get.",
               },
               {
                 number: "03",
                 title: "Execution",
                 description:
-                  "Our team brings your project to life with meticulous attention to detail.",
+                  "We cut, form, weld and finish your parts.",
               },
               {
                 number: "04",

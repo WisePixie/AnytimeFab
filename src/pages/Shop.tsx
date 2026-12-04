@@ -1,4 +1,9 @@
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
 export const Shop = () => {
+  useEffect(() => {
+    document.title = "Shop | Anytime Fab, Ferndale, MI";
+  }, []);
   return (
     <main className="pt-20">
       <section className="section-padding bg-light">
@@ -44,7 +49,9 @@ export const Shop = () => {
                 <p className="text-secondary mb-4">{item.description}</p>
                 <div className="flex items-center justify-between">
                   <span className="text-accent font-bold">{item.price}</span>
-                  <button className="btn-primary">Request Quote</button>
+                  <Link to="/contact" className="btn-primary">
+                    Request Quote
+                  </Link>
                 </div>
               </div>
             ))}

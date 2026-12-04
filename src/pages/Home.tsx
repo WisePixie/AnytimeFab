@@ -5,7 +5,15 @@ import {
   Instagram,
   Linkedin,
 } from "lucide-react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import {
+  CITY,
+  EMAIL,
+  EMAIL_HREF,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+} from "../siteContact";
 import CustomHolleyECU from "../images/CustomHolleyECU.jpg";
 import StockSteeringWheelButtonHolder from "../images/StockSteeringWheelButtonHolder.jpg";
 import WheelButtonHolders from "../images/WheelButtonHolders.jpg";
@@ -15,6 +23,9 @@ import HydraulicBrake from "../images/HydraulicBrake.jpg";
 import gears from "../images/gears.jpg";
 
 export const Home = () => {
+  useEffect(() => {
+    document.title = "Anytime Fab | Laser Cutting & Welding in Ferndale, MI";
+  }, []);
   return (
     <main className="pt-20">
       {/* Hero Section */}
@@ -27,7 +38,7 @@ export const Home = () => {
             </h1>
 
             <p className="text-secondary text-lg mb-8 max-w-md">
-              Fast, Precise, Reliable.
+              Fast. Precise. Reliable.
             </p>
 
             <div className="flex flex-wrap gap-4">
@@ -48,7 +59,7 @@ export const Home = () => {
             <div className="aspect-video bg-secondary/10 rounded-lg flex items-center justify-center">
               <img
                 src={gears}
-                alt="Work"
+                alt="Assorted metal parts and gears on a dark surface"
                 className="rounded-lg object-cover w-full h-full"
               />
             </div>
@@ -64,20 +75,23 @@ export const Home = () => {
           <div className="grid md:grid-cols-2 gap-12">
             <div>
               <p className="text-secondary mb-6">
-                We are Anytime Fab, LLC - Your one-stop fab shop in Metro Detroit.
+                We're Anytime Fab, LLC, your one-stop fab shop in Ferndale,
+                serving Metro Detroit.
               </p>
               <p className="text-secondary mb-6">
-                From concept to reality - We turn your idea into high-quality, functional parts, FAST. Wheather you're an inventor, engineer,
+                From concept to reality, we turn your idea into high-quality,
+                functional parts, fast. Whether you're an inventor, engineer,
                 small business, or hobbyist, we've got you covered.
               </p>
               <p className="text-secondary mb-6">
-                We specialize in short lead times, custom work, and personalized service that big shops just can't match. 
+                We specialize in short lead times, custom work, and personal
+                service that big shops can't match.
               </p>
             </div>
             <div className="bg-light p-6 rounded-lg">
               <h3 className="text-xl font-semibold mb-4">Our Values</h3>
               <ul className="space-y-3">
-                {["Fast turn around time", "Efficiency", "Quality", "Innovation"].map(
+                {["Fast turnaround", "Efficiency", "Quality", "Innovation"].map(
                   (value) => (
                     <li key={value} className="flex items-center">
                       <CheckIcon className="h-5 w-5 text-accent mr-2" />
@@ -113,10 +127,10 @@ export const Home = () => {
                 title: "Precision Welding & Fabrication"
               },
               {
-                title: "High-Quality 3D Scanning & Printing"
+                title: "3D Scanning & Printing"
               },
               {
-                title: "CNC Laser Cutting/Engraving/Bending"
+                title: "CNC Laser Cutting & Engraving / Press Brake Forming"
               },
               {
                 title: "On-Site Mobile Welding & Fabrication"
@@ -156,31 +170,37 @@ export const Home = () => {
                 title: "Custom Holley ECU/Module Brackets",
                 category: "Fabrication",
                 image: CustomHolleyECU,
+                alt: "Cut metal bracket plate holding an engine control unit and module, clamped to a roll bar tube",
               },
               {
                 title: "Stock Steering Wheel Button Holder",
                 category: "Printing",
                 image: StockSteeringWheelButtonHolder,
+                alt: "Two black 3D-printed button holders that clamp onto a steering wheel",
               },
               {
                 title: "Steering Wheel Button Holder",
                 category: "Printing",
                 image: WheelButtonHolders,
+                alt: "3D-printed holders with red and green push buttons mounted on a car steering wheel",
               },
               {
-                title: "Rocker Panel Replacement-1970 C10",
+                title: "Rocker Panel Replacement - 1970 C10",
                 category: "Fabrication",
                 image: RockerPanel,
+                alt: "New rocker panel welded into the door opening of a 1970 C10 pickup cab",
               },
               {
-                title: "Weld",
+                title: "Welding & Fabrication Project",
                 category: "Welding",
                 image: weld,
+                alt: "Four steel mounting tabs welded to slotted base plates on a welding table",
               },
               {
-                title: "Hydraulic brake caliper bracket addition",
+                title: "Hydraulic Brake Caliper Bracket Addition",
                 category: "Welding",
                 image: HydraulicBrake,
+                alt: "Pair of steering knuckles with new brake caliper brackets welded on",
               },
             ].map((project, index) => (
               <div
@@ -190,7 +210,7 @@ export const Home = () => {
                 <div className="relative aspect-[4/3]">
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={project.alt}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-primary/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
@@ -213,10 +233,25 @@ export const Home = () => {
             <div>
               <h3 className="text-xl font-bold mb-4">Anytime Fab</h3>
               <p className="text-light/80">
-                Rapid Prototyping
-                <br />
-                Maximum designs.
+                Cut. Bent. Welded. Anytime.
               </p>
+            </div>
+
+            <div>
+              <h4 className="text-lg font-semibold mb-4">Contact</h4>
+              <ul className="space-y-2 text-light/80">
+                <li>
+                  <a href={PHONE_HREF} className="hover:text-accent">
+                    {PHONE_DISPLAY}
+                  </a>
+                </li>
+                <li>
+                  <a href={EMAIL_HREF} className="hover:text-accent">
+                    {EMAIL}
+                  </a>
+                </li>
+                <li>{CITY}</li>
+              </ul>
             </div>
 
             <div>
@@ -254,7 +289,7 @@ export const Home = () => {
             </div>
           </div>
           <div className="border-t border-gray-700 mt-8 pt-6 text-center text-light/70">
-            <p>© {new Date().getFullYear()} AnytimeFab. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Anytime Fab, LLC. All rights reserved.</p>
           </div>
         </div>
       </footer>

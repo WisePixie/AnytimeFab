@@ -1,12 +1,25 @@
+import { useEffect } from "react";
 import { MapPinIcon, PhoneIcon, MailIcon, ClockIcon } from "lucide-react";
+import {
+  CITY,
+  EMAIL,
+  EMAIL_HREF,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  RFQ_MAILTO,
+} from "../siteContact";
 export const Contact = () => {
+  useEffect(() => {
+    document.title = "Contact & Request a Quote | Anytime Fab";
+  }, []);
   return (
     <main className="pt-20">
       <section className="section-padding bg-light">
         <div className="container mx-auto">
           <h1 className="text-4xl font-bold text-primary mb-6">Contact Us</h1>
           <p className="text-lg text-secondary max-w-2xl">
-            We'd love to hear from you. Reach out to discuss your projects! Form is a work in progress, please email.
+            Got a part, a print or a problem? Call or email us and send your
+            files.
           </p>
         </div>
       </section>
@@ -18,7 +31,7 @@ export const Contact = () => {
             </h2>
             <div className="w-20 h-1 bg-accent mb-6"></div>
             <p className="text-secondary mb-8">
-              Have a project in mind? Let us help bring them to life!
+              Have a project in mind? Let us help bring it to life.
             </p>
             <div className="space-y-6">
               <div className="flex items-start">
@@ -29,10 +42,7 @@ export const Contact = () => {
                   <h3 className="font-semibold text-primary mb-1">
                     Our Location
                   </h3>
-                  <p className="text-secondary">
-                    Moto ~
-                    Ferndale, Michigan
-                  </p>
+                  <p className="text-secondary">{CITY}</p>
                 </div>
               </div>
               <div className="flex items-start">
@@ -43,10 +53,10 @@ export const Contact = () => {
                   <h3 className="font-semibold text-primary mb-1">Phone</h3>
                   <p className="text-secondary">
                     <a
-                      href="tel:+15551234567"
+                      href={PHONE_HREF}
                       className="hover:text-accent transition-colors"
                     >
-                      TBD
+                      {PHONE_DISPLAY}
                     </a>
                   </p>
                 </div>
@@ -59,10 +69,10 @@ export const Contact = () => {
                   <h3 className="font-semibold text-primary mb-1">Email</h3>
                   <p className="text-secondary">
                     <a
-                      href="mailto:info@minimalist.com"
+                      href={EMAIL_HREF}
                       className="hover:text-accent transition-colors"
                     >
-                      anytimefabllc@gmail.com
+                      {EMAIL}
                     </a>
                   </p>
                 </div>
@@ -82,92 +92,44 @@ export const Contact = () => {
             </div>
           </div>
 
-<div className="bg-white p-8 rounded-lg shadow-sm">
-            <form className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label
-                    htmlFor="firstName"
-                    className="block text-sm font-medium text-primary mb-1"
-                  >
-                    First Name
-                  </label>
-                  <input
-                    type="text"
-                    id="firstName"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="lastName"
-                    className="block text-sm font-medium text-primary mb-1"
-                  >
-                    Last Name
-                  </label>
-                  <input
-                    type="text"
-                    id="lastName"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent"
-                  />
-                </div>
-              </div>
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-primary mb-1"
-                >
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="phone"
-                  className="block text-sm font-medium text-primary mb-1"
-                >
-                  Phone
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="subject"
-                  className="block text-sm font-medium text-primary mb-1"
-                >
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-primary mb-1"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent"
-                ></textarea>
-              </div>
-              <button type="submit" className="btn-primary w-full">
-                Send Message
-              </button>
-            </form>
+          <div className="bg-white p-8 rounded-lg shadow-sm">
+            <h2 className="text-3xl font-bold text-primary mb-2">
+              Request a Quote
+            </h2>
+            <div className="w-20 h-1 bg-accent mb-6"></div>
+            <p className="text-secondary mb-4">
+              Email us your RFQ or give us a call. To get you a quote, send:
+            </p>
+            <ul className="list-disc pl-6 space-y-2 text-secondary mb-8">
+              <li>Drawings, DXF or STEP files, or photos of the part</li>
+              <li>Quantity</li>
+              <li>Material</li>
+              <li>Needed-by date</li>
+            </ul>
+            <div className="space-y-4">
+              <a
+                href={RFQ_MAILTO}
+                className="btn-primary w-full flex items-center justify-center"
+              >
+                <MailIcon className="h-5 w-5 mr-2" />
+                Email Your RFQ
+              </a>
+              <a
+                href={PHONE_HREF}
+                className="btn-primary w-full flex items-center justify-center"
+              >
+                <PhoneIcon className="h-5 w-5 mr-2" />
+                Call {PHONE_DISPLAY}
+              </a>
+            </div>
+            <p className="text-sm text-secondary mt-6">
+              The email button opens your email app with the subject line
+              filled in. Attach your files before you send. You can also email{" "}
+              <a href={EMAIL_HREF} className="text-accent hover:underline">
+                {EMAIL}
+              </a>{" "}
+              directly.
+            </p>
           </div>
         </div>
 

@@ -19,13 +19,17 @@ export const Portfolio = () => {
   const [lightboxMounted, setLightboxMounted] = useState(false);
   const prevActiveElement = useRef<HTMLElement | null>(null);
   const modalRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    document.title = "Portfolio | Anytime Fab, Ferndale, MI";
+  }, []);
   const projects = [
     {
       title: "Stock Steering Wheel Button Holder",
       category: "Printing",
       description:
-        "Designed and printed a custom button holder for a stock steering wheel using durable materials.",
+        "Designed and 3D printed a custom button holder for a stock steering wheel.",
       image: StockSteeringWheelButtonHolder,
+      alt: "Two black 3D-printed button holders that clamp onto a steering wheel",
       tags: ["3D Printing"],
     },
     {
@@ -33,36 +37,41 @@ export const Portfolio = () => {
       category: "Designs",
       description: "Steering wheel button holder for a custom car build.",
       image: WheelButtonHolders,
-      tags: ["3DPrinting", "Designs"],
+      alt: "3D-printed holders with red and green push buttons mounted on a car steering wheel",
+      tags: ["3D Printing", "Designs"],
     },
     {
-      title: "Rocker Panel Replacement-1970 C10",
+      title: "Rocker Panel Replacement - 1970 C10",
       category: "Fabrication",
       description: "Replacement rocker panels for a 1970 C10 truck.",
       image: RockerPanel,
+      alt: "New rocker panel welded into the door opening of a 1970 C10 pickup cab",
       tags: ["Fabrication", "Designs"],
     },
     {
       title: "Turbo Kit",
       category: "Fabrication",
       description:
-        "S550 turbo kit with custom fabricated exhaust manifold and downpipe.",
+        "S550 turbo kit with a custom-fabricated exhaust manifold and downpipe.",
       image: S550TurboKit,
+      alt: "Engine bay of an S550 Mustang with custom welded turbo exhaust piping and downpipe",
       tags: ["Fabrication", "Designs"],
     },
     {
-      title: "Tube Front End-2000 Camaro",
+      title: "Tube Front End - 2000 Camaro",
       category: "Fabrication",
       description: "Tube front end for a 2000 Camaro.",
       image: TubeFront,
+      alt: "Top view of a 2000 Camaro front end with tube chassis, radiator and turbo installed",
       tags: ["Welding & Fabrication", "Designs"],
     },
     {
       title: "Tube Front End Camaro",
       category: "Fabrication",
       description:
-        "Tube front end for a 2000 Camaro, custom fabricated for strength and style.",
+        "Tube front end for a 2000 Camaro, custom-fabricated for strength and style.",
       image: end2000Camaro,
+      alt: "Steel tube front end clamped in place on a 2000 Camaro during fit-up, with intercooler mounted",
       tags: ["Welding & Fabrication", "Designs"],
     },
     {
@@ -71,6 +80,7 @@ export const Portfolio = () => {
       description:
         "Hydraulic brake caliper bracket addition for improved braking.",
       image: HydraulicBrake,
+      alt: "Pair of steering knuckles with new brake caliper brackets welded on",
       tags: ["Designs", "Welding & Fabrication"],
     },
     {
@@ -79,6 +89,7 @@ export const Portfolio = () => {
       description:
         "Welding and fabrication project showcasing custom metalwork.",
       image: weld,
+      alt: "Four steel mounting tabs welded to slotted base plates on a welding table",
       tags: ["Welding & Fabrication", "Designs"],
     },
     {
@@ -86,6 +97,7 @@ export const Portfolio = () => {
       category: "Printing",
       description: "Custom-tuned Holley ECU installation and calibration.",
       image: CustomHolleyECU,
+      alt: "Cut metal bracket plate holding an engine control unit and module, clamped to a roll bar tube",
       tags: ["Printing", "3D Printing", "Designs"],
     },
   ];
@@ -243,10 +255,8 @@ export const Portfolio = () => {
             Our Portfolio
           </h1>
           <p className="text-lg text-secondary max-w-2xl">
-            Explore our diverse portfolio showcasing our expertise in 3D
-            printing, fabrication, and custom designs. From intricate prototypes
-            to robust metalworks, see how we bring ideas to life with precision
-            and creativity.
+            Real parts from our shop: laser-cut, formed, welded and 3D printed.
+            From one-off prototypes to full builds.
           </p>
         </div>
       </section>
@@ -288,7 +298,7 @@ export const Portfolio = () => {
                   <div className="relative aspect-[4/3]">
                     <img
                       src={project.image}
-                      alt={project.title}
+                      alt={project.alt}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -372,7 +382,7 @@ export const Portfolio = () => {
                     src={src}
                     srcSet={srcSet}
                     sizes="(max-width: 768px) 90vw, 1200px"
-                    alt={project.title}
+                    alt={project.alt}
                     className="w-full h-auto max-h-[80vh] rounded-lg shadow-lg mx-auto"
                   />
 
